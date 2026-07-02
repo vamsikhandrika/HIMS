@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Doctor Schedule</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<h1>Doctor Schedule</h1>
+
+<select id="doctorSelect">
+    <option value="D001">Dr Rao</option>
+    <option value="D002">Dr Priya</option>
+    <option value="D003">Dr Kumar</option>
+    <option value="D004">Dr Anjali</option>
+</select>
+
+<button onclick="loadSchedule()">
+    View Schedule
+</button>
+
+<div id="scheduleContainer">
+</div>
+
+<script>
+
+async function loadSchedule(){
+
+    const doctorId =
+        document.getElementById(
+            "doctorSelect"
+        ).value;
+
+    const response =
+        await fetch(
+            `http://localhost:3000/doctor-schedule/${doctorId}`
+        );
+
+    const schedules =
+        await response.json();
+
+    let html = "";
+
+    schedules.forEach(item => {
+
+        let status = "🟢";
+
+        if(
+            item.morning_available == 0 &&
+            item.evening_available == 0
+        ){
+            status = "🔴";
+        }
+        else if(
+            item.morning_available == 0 ||
+            item.evening_available == 0
+        ){
+            status = "🟡";
+        }
+
+        html += `
+        <div class="today-card">
+
+            <h3>
+            ${status}
+            ${item.schedule_date}
+            </h3>
+
+            <p>
+            Morning:
+            ${
+                item.morning_available
+                ? "Available"
+                : "Closed"
+            }
+            </p>
+
+            <p>
+            Evening:
+            ${
+                item.evening_available
+                ? "Available"
+                : "Closed"
+            }
+            </p>
+
+            <p>
+            Reason:
+            ${
+                item.reason || "-"
+            }
+            </p>
+
+        </div>
+        `;
+    });
+
+    document.getElementById(
+        "scheduleContainer"
+    ).innerHTML = html;
+}
+
+loadSchedule();
+
+</script>
+
+</body>
+</html>

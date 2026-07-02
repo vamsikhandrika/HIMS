@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Consultation</title>
+
+    <link
+        rel="stylesheet"
+        href="../style.css">
+
+</head>
+
+<body>
+
+<h1>Doctor Consultation</h1>
+
+<div id="consultationDetails">
+
+Loading...
+
+</div>
+
+<hr>
+
+<h2>Consultation Notes</h2>
+
+<textarea
+id="chiefComplaint"
+placeholder="Chief Complaint"
+rows="3"
+cols="60"></textarea>
+
+<br><br>
+
+<textarea
+id="diagnosis"
+placeholder="Diagnosis"
+rows="3"
+cols="60"></textarea>
+
+<br><br>
+
+<textarea
+id="prescription"
+placeholder="Prescription"
+rows="4"
+cols="60"></textarea>
+
+<br><br>
+
+<textarea
+id="advice"
+placeholder="Advice"
+rows="3"
+cols="60"></textarea>
+
+<br><br>
+
+<button onclick="saveConsultation()">
+
+Save Consultation
+
+</button>
+
+<script src="../consultation.js"></script>
+
+</body>
+
+</html>

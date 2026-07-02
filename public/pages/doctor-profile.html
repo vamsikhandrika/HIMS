@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Doctor Profile</title>
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/doctor-profile.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div id="sidebar"></div>
+
+    <div class="main">
+
+        <div id="topbar"></div>
+
+        <div class="content">
+
+            <h1 class="page-title">
+
+                Doctor Profile
+
+            </h1>
+
+            <div class="profile-header">
+
+    <div class="profile-left">
+
+      <img
+id="doctorPhoto"
+src="../images/default-male-doctor.png"
+class="profile-photo">
+    </div>
+
+    <div class="profile-right">
+
+        <h1 id="doctorName">
+            Loading...
+        </h1>
+
+        <h3 id="doctorQualification"></h3>
+
+        <p id="doctorSpecialty"></p>
+
+        <p>
+            Registration No :
+            <span id="headerRegistrationNumber"></span>
+            <input
+type="text"
+id="registrationNumber"
+disabled>
+        </p>
+
+        <div class="doctor-meta">
+
+            <span id="doctorStatus"
+                  class="status">
+                Active
+            </span>
+
+            <span id="headerconsultationFee">
+                ₹0
+                <input
+type="number"
+id="consultationFee"
+disabled>
+            </span>
+
+        </div>
+
+        <div class="doctor-contact">
+
+            <span id="headermobile"></span>
+            <input
+id="mobile"
+disabled>
+
+            <span id="headeremail"></span>
+            <input
+id="email"
+disabled>
+
+        </div>
+
+        <div class="action-buttons">
+
+            <button
+                class="edit-btn">
+
+                Edit Doctor
+
+            </button>
+
+            <button
+                class="deactivate-btn">
+
+                Deactivate
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+<div class="doctor-stats">
+
+    <div class="stat-card">
+
+        <h3 id="todayAppointments">0</h3>
+
+        <p>Today's Appointments</p>
+
+    </div>
+
+    <div class="stat-card">
+
+        <h3 id="todayPatients">0</h3>
+
+        <p>Patients Today</p>
+
+    </div>
+
+    <div class="stat-card">
+
+        <h3 id="totalPatients">0</h3>
+
+        <p>Total Patients</p>
+
+    </div>
+
+    <div class="stat-card">
+
+        <h3 id="monthlyRevenue">₹0</h3>
+
+        <p>Monthly Revenue</p>
+
+    </div>
+
+</div>
+
+<div class="info-card">
+
+    <h2>
+
+        Upcoming Appointments
+
+    </h2>
+
+    <div id="upcomingAppointments">
+
+        Loading...
+
+    </div>
+
+</div>
+
+<div class="info-card">
+
+    <h2>
+
+        Recent Consultations
+
+    </h2>
+
+    <div id="recentConsultations">
+
+        Loading...
+
+    </div>
+
+</div>
+
+<div class="info-card">
+
+    <h2>
+
+        Professional Information
+
+    </h2>
+
+                <table>
+
+                    <tr>
+
+                        <td>Doctor ID</td>
+
+                        <td id="doctorId"></td>
+
+                    </tr>
+<tr>
+
+    <td>Gender</td>
+
+    <td id="gender"></td>
+
+</tr>
+                    <tr>
+
+                        <td>Qualification</td>
+
+                        <td>
+
+<input
+
+id="qualification"
+
+disabled>
+
+</td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>Medical Registration No.</td>
+
+                        <td>
+
+    <input
+        type="text"
+        id="registrationNumber"
+        disabled>
+
+</td>
+
+
+                    </tr>
+
+                    <tr>
+
+                        <td>Experience</td>
+
+                        <td>
+
+    <input
+        type="number"
+        id="experience"
+        disabled>
+
+</td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>Consultation Fee</td>
+
+                       <td>
+
+    <input
+        type="number"
+        id="consultationFee"
+        disabled>
+
+</td>
+
+                    </tr>
+
+                </table>
+
+            </div>
+
+            <div class="info-card">
+
+                <h2>
+
+                    Contact Information
+
+                </h2>
+
+                <table>
+
+                    <tr>
+
+    <td>Mobile</td>
+
+    <td>
+
+        <input
+            type="text"
+            id="mobile"
+            disabled>
+
+    </td>
+
+</tr>
+
+                    <tr>
+
+                        <td>Email</td>
+
+                       <td>
+
+    <input
+        type="email"
+        id="email"
+        disabled>
+
+</td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>Address</td>
+
+                       <td>
+
+    <textarea
+        id="address"
+        disabled></textarea>
+
+</td>
+                    </tr>
+
+                </table>
+
+            </div>
+
+            <div class="action-buttons">
+
+                <button
+
+    onclick="editDoctor()">
+
+    Edit Doctor
+
+</button>
+
+                <button class="deactivate-btn">
+
+                    Deactivate Doctor
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="../js/doctor-profile.js"></script>
+
+</body>
+
+</html>

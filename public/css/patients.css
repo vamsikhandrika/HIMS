@@ -1,0 +1,281 @@
+/* ==========================================
+   Patients Module
+========================================== */
+
+.dashboard-title{
+
+    font-size:34px;
+
+    color:#1e293b;
+
+    margin-bottom:30px;
+
+}
+
+/* ==========================================
+   Search Section
+========================================== */
+
+.search-section{
+
+    background:#ffffff;
+
+    padding:25px;
+
+    border-radius:16px;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+
+    margin-bottom:30px;
+
+}
+
+.search-section h2{
+
+    margin-bottom:20px;
+
+    color:#2563eb;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+}
+
+.search-section input{
+
+    width:100%;
+
+    padding:14px 18px;
+
+    font-size:16px;
+
+    border:1px solid #d1d5db;
+
+    border-radius:10px;
+
+    outline:none;
+
+}
+
+.search-section input:focus{
+
+    border-color:#2563eb;
+
+}
+
+/* ==========================================
+   Patient Table
+========================================== */
+
+.table-section{
+
+    background:#ffffff;
+
+    padding:25px;
+
+    border-radius:16px;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+
+    margin-bottom:35px;
+
+    overflow-x:auto;
+
+}
+
+.patient-table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+}
+
+.patient-table th{
+
+    background:#2563eb;
+
+    color:white;
+
+    padding:14px;
+
+    text-align:left;
+
+}
+
+.patient-table td{
+
+    padding:14px;
+
+    border-bottom:1px solid #e5e7eb;
+
+}
+
+.patient-table tr:hover{
+
+    background:#f8fafc;
+
+}
+
+/* ==========================================
+   Action Button
+========================================== */
+
+.view-btn{
+
+    background:#2563eb;
+
+    color:white;
+
+    border:none;
+
+    padding:8px 16px;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.view-btn:hover{
+
+    background:#1e40af;
+
+}
+
+/* ==========================================
+   Registration Form
+========================================== */
+
+.form-container{
+
+    background:#ffffff;
+
+    padding:30px;
+
+    border-radius:16px;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+
+}
+
+.form-container h2{
+
+    color:#2563eb;
+
+    margin-bottom:25px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+}
+
+.form-container h3{
+
+    margin:25px 0 15px;
+
+    color:#374151;
+
+}
+
+.save-btn{
+
+    margin-top:25px;
+
+    background:#2563eb;
+
+    color:white;
+
+    border:none;
+
+    padding:14px 28px;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    font-size:16px;
+
+    transition:.3s;
+
+}
+
+.save-btn:hover{
+
+    background:#1e40af;
+
+}
+
+/* ==========================================
+   Responsive
+========================================== */
+
+@media(max-width:768px){
+
+    .patient-table{
+
+        font-size:14px;
+
+    }
+
+}
+.table-title{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:20px;
+
+    color:#1e293b;
+
+}
+
+#resultCount{
+
+    color:#2563eb;
+
+    font-size:16px;
+
+}
+.toast{
+
+    position:fixed;
+
+    top:30px;
+
+    right:30px;
+
+    background:#10b981;
+
+    color:white;
+
+    padding:15px 25px;
+
+    border-radius:10px;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.2);
+
+    opacity:0;
+
+    transition:.4s;
+
+    z-index:9999;
+
+}
+
+.toast.show{
+
+    opacity:1;
+
+}

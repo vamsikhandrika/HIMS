@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book Appointment</title>
+</head>
+<body>
+<h3 id="patientDisplay"></h3>
+    <h1>Book Appointment</h1>
+
+    <input type="text" id="appointment_id" placeholder="Appointment ID">
+    <br><br>
+
+    <input
+    type="text"
+    id="patient_id"
+    readonly
+>
+    <br><br>
+
+   <select id="doctor_id">
+    <option value="">
+        Loading Doctors...
+    </option>
+</select>
+
+<div id="doctorScheduleInfo"></div>
+
+<br>
+<div id="doctorStatus"></div>
+    <br><br>
+
+    <input
+type="date"
+id="appointment_date"
+onchange="checkClinicDay()"
+>
+<div id="dayStatus"></div>
+    <br><br>
+
+    <input type="time" id="appointment_time">
+    <br><br>
+
+    <input type="text" id="visit_type" placeholder="Visit Type">
+    <br><br>
+
+    <input type="text" id="visit_context" placeholder="Visit Context">
+    <br><br>
+
+    <input type="text" id="status" value="Booked">
+    <br><br>
+
+    <button onclick="bookAppointment()">
+        Save Appointment
+    </button>
+
+    <div id="message"></div>
+
+    <script>
+
+        async function bookAppointment() {
+            const statusMessage =
+document.getElementById(
+    "dayStatus"
+).innerText;
+
+if(
+statusMessage.includes(
+"Closed"
+)
+){
+alert(
+"Clinic is closed on selected day"
+);
+return;
+}
+
+            const data = {
+                appointment_id:
+                    document.getElementById("appointment_id").value,
+
+                patient_id:
+                    document.getElementById("patient_id").value,
+
+                doctor_id:
+                    document.getElementById("doctor_id").value,
+
+                appointment_date:
+                    document.getElementById("appointment_date").value,
+
+                appointment_time:
+                    document.getElementById("appointment_time").value,
+
+                visit_type:
+                    document.getElementById("visit_type").value,
+
+                visit_context:
+                    document.getElementById("visit_context").value,
+
+                status:
+                    document.getElementById("status").value
+            };
+
+            const response =
+                await fetch(
+                    "http://localhost:3000/appointments",
+                    {
+                        method: "POST",
+                        headers: {
+                            "Content-Type":
+                                "application/json"
+                        },
+                        body: JSON.stringify(data)
+                    }
+                );
+
+            const result =
+                await response.json();
+
+            document.getElementById("message")
+                .innerHTML = result.message;
+        }
+        async function checkClinicDay() {
+
+    const selectedDate =
+        document.getElementById("appointment_date").value;
+
+    if (!selectedDate) return;
+
+    const response =
+        await fetch(
+            "http://localhost:3000/clinic-settings"
+        );
+
+    const settings =
+        await response.json();
+
+    const date =
+        new Date(selectedDate);
+
+    const dayNumber =
+        date.getDay();
+
+    const dayMap = [
+        "sunday",
+        "monday",
+        "tuesday",
+        "wednesday",
+        "thursday",
+        "friday",
+        "saturday"
+    ];
+
+    const dayName =
+        dayMap[dayNumber];
+
+    if (!settings[dayName]) {
+
+        document.getElementById("dayStatus")
+            .innerHTML =
+            "<span style='color:red'>Clinic Closed</span>";
+
+        alert(
+            "Clinic is closed on " +
+            dayName
+        );
+
+        document.getElementById(
+            "appointment_date"
+        ).value = "";
+
+    } else {
+
+        document.getElementById("dayStatus")
+            .innerHTML =
+            "<span style='color:green'>Clinic Open</span>";
+    }
+}
+        async function loadDoctors() {
+
+    const response =
+        await fetch(
+            "http://localhost:3000/doctors"
+        );
+
+    const doctors =
+        await response.json();
+
+    window.doctorsData = doctors;
+
+    const dropdown =
+        document.getElementById(
+            "doctor_id"
+        );
+
+    dropdown.innerHTML =
+        '<option value="">Select Doctor</option>';
+
+    doctors.forEach(doctor => {
+
+        dropdown.innerHTML += `
+            <option value="${doctor.doctor_id}">
+                ${doctor.doctor_name}
+                (${doctor.specialty})
+            </option>
+        `;
+    });
+
+    dropdown.addEventListener(
+        "change",
+        () => {
+
+            showDoctorStatus();
+
+            loadDoctorSchedule();
+        }
+    );
+}
+        async function loadDoctorSchedule() {
+            
+
+    const doctorId =
+        document.getElementById("doctor_id").value;
+
+    if (!doctorId) return;
+
+    const response =
+        await fetch(
+            `http://localhost:3000/doctor-schedule/doctor/${doctorId}`
+        );
+
+    const data =
+        await response.json();
+
+    let html =
+        "<h3>Upcoming Schedule</h3>";
+
+    data.forEach(item => {
+
+        let color = "green";
+
+        if (
+            !item.morning_available &&
+            !item.evening_available
+        ) {
+            color = "red";
+        }
+
+        const formattedDate =
+new Date(item.schedule_date)
+.toLocaleDateString(
+    "en-GB",
+    {
+        day: "2-digit",
+        month: "short",
+        year: "numeric"
+    }
+);
+
+html += `
+<p style="color:${color}">
+    ${formattedDate}
+</p>
+`;
+    });
+
+    document.getElementById(
+        "doctorScheduleInfo"
+    ).innerHTML = html;
+}
+
+function showDoctorStatus() {
+
+    const doctorId =
+        document.getElementById("doctor_id").value;
+
+    const doctor =
+        window.doctorsData.find(
+            d => d.doctor_id === doctorId
+        );
+
+    if (!doctor) {
+        document.getElementById(
+            "doctorStatus"
+        ).innerHTML = "";
+        return;
+    }
+
+    let icon = "🟢";
+
+    if (doctor.availability_status === "Busy") {
+        icon = "🟡";
+    }
+
+    if (doctor.availability_status === "On Leave") {
+        icon = "🔴";
+    }
+
+    document.getElementById(
+        "doctorStatus"
+    ).innerHTML =
+        `<h4>${icon} ${doctor.availability_status}</h4>`;
+}
+const patientId =
+    localStorage.getItem(
+        "selectedPatientId"
+    );
+
+document.getElementById(
+    "patientDisplay"
+).innerHTML =
+    "Patient ID : " + patientId;
+
+document.getElementById(
+    "patient_id"
+).value =
+    patientId;
+
+loadDoctors();
+</script>
+</body>
+</html>

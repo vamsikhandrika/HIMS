@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Clinic HIMS Dashboard</title>
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div id="sidebar"></div>
+
+    <div class="main">
+
+        <div id="topbar"></div>
+
+        <div class="content">
+
+            <h1 class="dashboard-title">
+                Dashboard
+            </h1>
+
+            <!-- Today's Statistics -->
+
+            <h2 class="section-title">
+                Today's Statistics
+            </h2>
+
+            <div class="today-grid">
+
+                <div class="today-card blue">
+
+                    <h3>
+                        <i class="fa-solid fa-calendar-check"></i>
+                        Today's Appointments
+                    </h3>
+
+                    <p id="todayAppointments">0</p>
+
+                </div>
+
+                <div class="today-card green">
+
+                    <h3>
+                        <i class="fa-solid fa-user-plus"></i>
+                        New Patients
+                    </h3>
+
+                    <p id="todayNewPatients">0</p>
+
+                </div>
+
+                <div class="today-card purple">
+
+                    <h3>
+                        <i class="fa-solid fa-users"></i>
+                        Returning Patients
+                    </h3>
+
+                    <p id="todayReturningPatients">0</p>
+
+                </div>
+
+                <div class="today-card orange">
+
+                    <h3>
+                        <i class="fa-solid fa-rotate-right"></i>
+                        Follow-ups
+                    </h3>
+
+                    <p id="todayFollowups">0</p>
+
+                </div>
+
+                <div class="today-card cyan">
+
+                    <h3>
+                        <i class="fa-solid fa-hospital-user"></i>
+                        Patients Visited
+                    </h3>
+
+                    <p id="todayPatients">0</p>
+
+                </div>
+
+                <div class="today-card emerald">
+
+                    <h3>
+                        <i class="fa-solid fa-indian-rupee-sign"></i>
+                        Today's Revenue
+                    </h3>
+
+                    <p id="todayRevenue">₹0</p>
+
+                </div>
+
+            </div>
+
+            <!-- Overall Statistics -->
+
+            <h2 class="section-title">
+                Overall Statistics
+            </h2>
+
+            <div class="summary-grid">
+
+                <div class="summary-card"
+                     onclick="location.href='search-patient.html'">
+
+                    <h3>
+                        <i class="fa-solid fa-user-group"></i>
+                        Total Patients
+                    </h3>
+
+                    <p id="totalPatients">0</p>
+
+                </div>
+
+                <div class="summary-card"
+                     onclick="location.href='doctors.html'">
+
+                    <h3>
+                        <i class="fa-solid fa-user-doctor"></i>
+                        Total Doctors
+                    </h3>
+
+                    <p id="totalDoctors">0</p>
+
+                </div>
+
+                <div class="summary-card"
+                     onclick="location.href='manage-appointments.html'">
+
+                    <h3>
+                        <i class="fa-solid fa-calendar-days"></i>
+                        Total Appointments
+                    </h3>
+
+                    <p id="totalAppointments">0</p>
+
+                </div>
+
+                <div class="summary-card">
+
+                    <h3>
+                        <i class="fa-solid fa-wallet"></i>
+                        Total Revenue
+                    </h3>
+
+                    <p id="totalRevenue">₹0</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="../js/dashboard.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,276 @@
+/* =========================================================
+   Raksha Health Solutions - Dashboard Theme
+========================================================= */
+
+:root{
+
+    --primary:#2563EB;
+    --primary-dark:#1E40AF;
+
+    --success:#10B981;
+    --warning:#F59E0B;
+    --purple:#7C3AED;
+    --cyan:#06B6D4;
+    --emerald:#059669;
+
+    --background:#F4F8FC;
+
+    --white:#FFFFFF;
+
+    --text:#1E293B;
+
+    --shadow:0 10px 25px rgba(0,0,0,.08);
+
+}
+
+/* ========================================================= */
+
+.dashboard-title{
+
+    font-size:34px;
+
+    color:var(--text);
+
+    margin-bottom:30px;
+
+}
+
+/* ========================================================= */
+
+.section-title{
+
+    font-size:24px;
+
+    color:var(--text);
+
+    margin:35px 0 20px;
+
+}
+
+/* ========================================================= */
+/* TODAY'S STATISTICS */
+/* ========================================================= */
+
+.today-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:25px;
+
+    margin-bottom:45px;
+
+}
+
+.today-card{
+
+    color:white;
+
+    border-radius:18px;
+
+    padding:28px;
+
+    min-height:135px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:space-between;
+
+    cursor:pointer;
+
+    transition:.35s;
+
+    box-shadow:var(--shadow);
+
+}
+
+.today-card:hover{
+
+   transform:translateY(-6px) scale(1.02);
+
+    box-shadow:0 18px 35px rgba(0,0,0,.18);
+
+}
+
+.today-card h3{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    font-size:18px;
+
+    font-weight:600;
+
+}
+
+.today-card h3 i{
+
+    font-size:22px;
+
+}
+
+.today-card p{
+
+    font-size:48px;
+
+    font-weight:bold;
+
+}
+
+/* ========================================================= */
+/* OVERALL STATISTICS */
+/* ========================================================= */
+
+.summary-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:25px;
+
+}
+
+.summary-card{
+
+    background:white;
+
+    border-radius:18px;
+
+    padding:28px;
+
+    min-height:135px;
+
+    border-top:6px solid var(--primary);
+
+    cursor:pointer;
+
+    transition:.35s;
+
+    box-shadow:var(--shadow);
+
+}
+
+.summary-card:hover{
+
+   transform:translateY(-6px) scale(1.02);
+
+    box-shadow:0 18px 35px rgba(0,0,0,.18);
+
+}
+
+.summary-card h3{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    color:var(--text);
+
+    font-size:18px;
+
+    margin-bottom:30px;
+
+}
+
+.summary-card h3 i{
+
+    color:var(--primary);
+
+    font-size:20px;
+
+}
+
+.summary-card p{
+
+    font-size:48px;
+
+    font-weight:bold;
+
+    color:var(--primary);
+
+}
+
+/* ========================================================= */
+/* CARD COLORS */
+/* ========================================================= */
+
+.blue{
+
+    background:linear-gradient(135deg,#2563EB,#3B82F6);
+
+}
+
+.green{
+
+    background:linear-gradient(135deg,#10B981,#34D399);
+
+}
+
+.purple{
+
+    background:linear-gradient(135deg,#7C3AED,#8B5CF6);
+
+}
+
+.orange{
+
+    background:linear-gradient(135deg,#F59E0B,#FBBF24);
+
+}
+
+.cyan{
+
+    background:linear-gradient(135deg,#06B6D4,#22D3EE);
+
+}
+
+.emerald{
+
+    background:linear-gradient(135deg,#059669,#10B981);
+
+}
+
+/* ========================================================= */
+/* RESPONSIVE */
+/* ========================================================= */
+
+@media(max-width:1200px){
+
+    .today-grid{
+
+        grid-template-columns:repeat(2,1fr);
+
+    }
+
+    .summary-grid{
+
+        grid-template-columns:repeat(2,1fr);
+
+    }
+
+}
+
+@media(max-width:768px){
+
+    .today-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .summary-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+}

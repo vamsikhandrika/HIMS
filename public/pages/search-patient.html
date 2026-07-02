@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Patient Search</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<div class="page-header">
+
+    <h1>Patient Search</h1>
+
+    <p>
+        Search patients by Mobile Number, Patient ID or Name
+    </p>
+
+</div>
+
+<div class="search-panel">
+
+    <input
+    type="text"
+    id="searchInput"
+    placeholder="Search by Mobile / Patient ID / Name"
+    onkeyup="searchPatient()"
+>
+</div>
+
+<div
+    id="result"
+    class="patient-grid">
+</div>
+
+<script>
+    function openProfile(patientId){
+
+    localStorage.setItem(
+        "selectedPatientId",
+        patientId
+    );
+
+    window.location.href =
+        "/pages/patient-profile.html";
+}
+
+async function searchPatient(){
+
+   const keyword =
+document.getElementById("searchInput").value.trim();
+if (keyword === "") {
+
+    document.getElementById("result").innerHTML = "";
+
+    return;
+
+}
+    const response =
+await fetch(
+    `http://localhost:3000/patients/search/${keyword}`
+);
+
+    const patients =
+await response.json();
+
+if (patients.message) {
+
+    document.getElementById("result").innerHTML =
+    `<p>${patients.message}</p>`;
+
+    return;
+
+}
+
+let html = "";
+
+patients.forEach(patient => {
+
+    html += `
+
+    <div class="card">
+
+        <h2>${patient.full_name}</h2>
+
+        <p><b>Patient ID:</b> ${patient.patient_id}</p>
+
+        <p><b>Mobile:</b> ${patient.mobile}</p>
+
+        <p><b>Age:</b> ${patient.age}</p>
+
+        <p><b>Gender:</b> ${patient.gender}</p>
+
+        <button
+            onclick="openProfile('${patient.patient_id}')">
+
+            View Profile
+
+        </button>
+
+    </div>
+
+    `;
+
+});
+
+document.getElementById("result").innerHTML = html;
+}
+</script>
+
+</body>
+</html>

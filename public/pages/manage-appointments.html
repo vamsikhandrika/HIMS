@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Manage Appointments</title>
+</head>
+
+<body>
+
+    <h1>Manage Appointments</h1>
+
+    <table border="1" id="appointmentTable">
+        <thead>
+            <tr>
+                <th>Appointment ID</th>
+                <th>Patient ID</th>
+                <th>Doctor ID</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+        </tbody>
+    </table>
+
+   
+    <div id="followupModal"
+style="
+display:none;
+position:fixed;
+top:20%;
+left:35%;
+background:white;
+border:1px solid black;
+padding:20px;
+">
+
+<h3>Create Follow-Up</h3>
+
+<input
+type="date"
+id="followupDate">
+
+<br><br>
+
+<input
+type="text"
+id="followupReason"
+placeholder="Reason">
+
+<br><br>
+
+<select id="followupPriority">
+
+<option value="Low">Low</option>
+
+<option value="Medium">
+Medium
+</option>
+
+<option value="High">
+High
+</option>
+
+</select>
+
+<br><br>
+
+<button onclick="saveFollowup()">
+Save
+</button>
+
+<button onclick="closeFollowupModal()">
+Cancel
+</button>
+
+</div>
+ <script src="../manage-appointments.js"></script>  
+</body>
+
+</html>
